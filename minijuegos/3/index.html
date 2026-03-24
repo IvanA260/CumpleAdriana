@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Enciende la Llama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../game.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="instructions" class="fade-in">
+            <p>Hay algo en la oscuridad...</p>
+            <p>Toca la pantalla rápidamente para darle calor.</p>
+        </div>
+        
+        <div id="spark-container">
+            <div id="spark"></div>
+        </div>
+        
+        <div id="heat-meter">
+            <div id="heat-fill"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Victoria (COMPARTIDO) -->
+    <div class="modal fade-out" id="victory-modal">
+        <div class="modal-content glass-panel">
+            <div class="icon-win">🎉</div>
+            <h2>¡Lo lograste!</h2>
+            <p id="victory-message">Has encendido la chispa.</p>
+            <div class="gift-reveal">
+                <p>Ve y abre el regalo con el número:</p>
+                <div class="gift-number" id="physical-gift-number">--</div>
+            </div>
+            <button id="btn-claim" class="btn-primary">¡Regalo Abierto!</button>
+        </div>
+    </div>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="../../data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

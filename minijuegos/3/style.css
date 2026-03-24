@@ -1,0 +1,205 @@
+:root {
+    --bg-dark: #0a0a0a;
+    --spark-color: rgba(255, 105, 180, 0.2); /* Pink glow start */
+    --flame-color: #ff69b4; /* Hot pink */
+    --flame-core: #ffb6c1; /* Light pink core */
+    --text-color: rgba(255, 255, 255, 0.7);
+    --victory-bg: #1a0f14;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: manipulation;
+    transition: background-color 2s ease;
+}
+
+body.illuminated {
+    background-color: var(--victory-bg);
+}
+
+#game-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#instructions {
+    position: absolute;
+    top: 15%;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    z-index: 20;
+    transition: opacity 1s ease;
+}
+
+#instructions p {
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.fade-in {
+    animation: fadeIn 2s ease forwards;
+}
+
+.fade-out {
+    opacity: 0 !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#spark-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 30;
+}
+
+#spark {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--flame-core);
+    box-shadow: 0 0 10px var(--flame-color);
+    transition: all 0.1s ease-out;
+    opacity: 0.2;
+}
+
+/* Base pulsing animation for the spark */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 0.5; }
+}
+
+/* When clicking, it flares up */
+.flare {
+    transform: scale(1.5);
+    box-shadow: 0 0 30px var(--flame-color), 0 0 60px var(--spark-color);
+}
+
+/* Meter */
+#heat-meter {
+    position: absolute;
+    bottom: 40px;
+    width: 80%;
+    max-width: 300px;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 20;
+}
+
+#heat-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff1493, var(--flame-color));
+    transition: width 0.3s ease-out, background-color 0.3s ease;
+}
+
+/* Victory Screen */
+#victory-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, rgba(255,105,180,0.3) 0%, rgba(26,15,20,1) 80%);
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 2s ease;
+}
+
+#victory-screen.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#victory-screen h2 {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px var(--flame-color);
+    font-weight: 600;
+}
+
+#victory-screen p {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.candle-icon {
+    font-size: 5rem;
+    margin-bottom: 40px;
+    filter: drop-shadow(0 0 20px var(--flame-color));
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(-2deg); }
+}
+
+#return-btn {
+    background: rgba(255, 105, 180, 0.2);
+    border: 1px solid var(--flame-color);
+    color: #fff;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-family: 'Outfit', sans-serif;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+#return-btn:hover {
+    background: var(--flame-color);
+    box-shadow: 0 0 20px var(--flame-color);
+    transform: translateY(-2px);
+}

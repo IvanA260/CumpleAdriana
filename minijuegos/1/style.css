@@ -1,0 +1,173 @@
+/* --- GAME 1: FEATHERS (Hedwig) --- */
+/* Efecto de viento (partículas) */
+.wind-effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200vw;
+    height: 100vh;
+    background: transparent;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.2) 2px, transparent 2px);
+    background-size: 80px 80px, 120px 120px;
+    background-position: 0 0, 40px 40px;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.wind-effect.active {
+    opacity: 1;
+    animation: windMove 3s linear infinite;
+}
+
+@keyframes windMove {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(-100px, 100px);
+    }
+}
+
+.feathers-ui {
+    position: relative;
+    z-index: 20;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.feathers-counter {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(255, 94, 98, 0.5);
+}
+
+.feathers-area {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    /* Dejamos pasar clics a lo que no sea pluma */
+    z-index: 100;
+    /* Por encima de casi todo para atraparlas fácil */
+    overflow: hidden;
+}
+
+.feather {
+    position: absolute;
+    top: -250px;
+    /* Mucho más arriba para no verlas spawnear */
+    width: 60px;
+    height: 60px;
+    pointer-events: auto;
+    /* Las plumas sí son clickeables */
+    cursor: crosshair;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
+    /* La animación se asigna dinámicamente en JS */
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+}
+
+.feather svg {
+    width: 100%;
+    height: 100%;
+}
+
+.feather:active {
+    transform: scale(0.8) !important;
+}
+
+.feather.caught {
+    opacity: 0;
+    transform: scale(2) rotate(180deg) translateY(-50px) !important;
+    filter: brightness(2) drop-shadow(0 0 20px #ffffff);
+}
+
+@keyframes fall {
+    0% {
+        top: -250px;
+    }
+
+    100% {
+        top: 110vh;
+    }
+}
+
+/* Oscilaciones caóticas simulando ráfagas turbulentas */
+/* Oscilaciones caóticas simulando ráfagas turbulentas */
+@keyframes sway-chaotic {
+    0% {
+        transform: translateX(-100px) rotate(-30deg);
+    }
+
+    20% {
+        transform: translateX(150px) rotate(60deg);
+    }
+
+    40% {
+        transform: translateX(-50px) rotate(-10deg);
+    }
+
+    60% {
+        transform: translateX(180px) rotate(75deg);
+    }
+
+    80% {
+        transform: translateX(-120px) rotate(-40deg);
+    }
+
+    100% {
+        transform: translateX(80px) rotate(45deg);
+    }
+}
+
+/* Caída más natural y vertical */
+@keyframes sway-straight {
+    0% {
+        transform: translateX(0) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateX(30px) rotate(10deg);
+    }
+
+    100% {
+        transform: translateX(-10px) rotate(-5deg);
+    }
+}
+
+/* Caída diagonal en una dirección predominante */
+@keyframes sway-diagonal-right {
+    0% {
+        transform: translateX(0) rotate(15deg);
+    }
+
+    100% {
+        transform: translateX(300px) rotate(45deg);
+    }
+}
+
+@keyframes sway-diagonal-left {
+    0% {
+        transform: translateX(0) rotate(-15deg);
+    }
+
+    100% {
+        transform: translateX(-300px) rotate(-45deg);
+    }
+}

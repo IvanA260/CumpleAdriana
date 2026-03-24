@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Reflejos de una Pasión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../game.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="game-header">
+        <a href="../../dashboard.html" class="back-btn"><i class='bx bx-arrow-back'></i> Volver</a>
+        <h1 id="game-title">Reflejos de una Pasión</h1>
+    </header>
+
+    <div class="overlay"></div>
+    <div id="dynamic-bg"></div>
+
+    <main id="game-container">
+        <!-- FASE 1: REFLEJOS DE ACERO -->
+        <section id="phase-1" class="phase-active">
+            <div class="instructions">
+                <h2 style="padding-bottom: 1%;">I. El Reflejo Perfecto</h2>
+                <p class="sub-hint">Pulsa en los prismas para rotarlos y guiar el haz cian hasta el otro muñeco.</p>
+            </div>
+
+            <div class="timer-container" id="timer-container">
+                <span class="timer-label">CONEXIÓN INESTABLE:</span>
+                <span id="timer-display" class="timer-display">20:00</span>
+            </div>
+
+            <div class="puzzle-grid" id="puzzle-grid">
+                <!-- SVG for the ray of light -->
+                <svg id="ray-svg" class="ray-svg">
+                    <polyline id="light-ray" points="" />
+                </svg>
+
+                <div id="emitter" class="doll-box emitter">
+                    <img src="../../recursos/dsivan.jpg" alt="Emisor" class="doll-img">
+                    <div class="glow-dot cyan"></div>
+                </div>
+
+                <!-- Grid will be populated by JS -->
+
+                <div id="receiver" class="doll-box receiver">
+                    <img src="../../recursos/dsadriana.jpg" alt="Receptor" class="doll-img">
+                    <div class="glow-dot pulse-red"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FASE 2: COMPUESTO F1 (MEJORADA) -->
+        <section id="phase-2" class="phase-hidden">
+            <div class="instructions">
+                <h2>II. El Compuesto de la Victoria</h2>
+                <p class="sub-hint">Ajusta la presión cuando el indicador llegue a la zona roja.</p>
+            </div>
+
+            <div class="f1-stage">
+
+                <div class="tire-wrapper">
+                    <div id="f1-tire" class="f1-tire">
+                        <div class="rim shadow"></div>
+                        <div class="sidewall"></div>
+                        <div class="red-line"></div>
+                        <div class="particle-container" id="tire-particles"></div>
+                        <div class="center-nut" id="tire-nut"></div>
+                        <div class="tire-smoke"></div>
+                    </div>
+                </div>
+
+                <div class="f1-control-panel">
+                    <!-- SEMÁFORO DE SALIDA F1 -->
+                    <div class="f1-lights-system">
+                        <div class="lights-row">
+                            <div id="light-1-1" class="f1-led"></div>
+                            <div id="light-1-2" class="f1-led"></div>
+                            <div id="light-1-3" class="f1-led"></div>
+                            <div id="light-1-4" class="f1-led"></div>
+                            <div id="light-1-5" class="f1-led"></div>
+                        </div>
+                        <div class="lights-row">
+                            <div id="light-2-1" class="f1-led"></div>
+                            <div id="light-2-2" class="f1-led"></div>
+                            <div id="light-2-3" class="f1-led"></div>
+                            <div id="light-2-4" class="f1-led"></div>
+                            <div id="light-2-5" class="f1-led"></div>
+                        </div>
+                    </div>
+
+                    <div class="status-panel vertical-panel">
+                        <div class="panel-label vertical-text">INTENTOS</div>
+                        <div class="led-col">
+                            <div id="att-1" class="status-led led-green"></div>
+                            <div id="att-2" class="status-led led-green"></div>
+                            <div id="att-3" class="status-led led-green"></div>
+                            <div id="att-4" class="status-led led-green"></div>
+                            <div id="att-5" class="status-led led-green"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gauge-instrument">
+                    <div class="gauge-label">ZONA ROJA: PRESIÓN CRÍTICA</div>
+                    <div class="gauge-bar-complex">
+                        <div class="critical-zone"></div>
+                        <div id="gauge-needle" class="needle-pro"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Fallo (Fase 2) -->
+    <div class="modal fade-out" id="fail-modal">
+        <div class="modal-content glass-panel pro-victory fail-variant">
+            <h2>¡REVENTÓ EL NEUMÁTICO!</h2>
+        </div>
+    </div>
+
+    <!-- Modal de Victoria (Único) -->
+    <div class="modal fade-out" id="victory-modal">
+        <div class="modal-content glass-panel">
+            <div class="victory-icon">
+                <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                    <line x1="4" y1="22" x2="4" y2="15"></line>
+                </svg>
+            </div>
+            <h2>¡Lo Lograste!</h2>
+            <p id="victory-message">
+                Presión Estabilizada. Sincronización al 100%. <br><br>
+                ¡Tu sorpresa mecánica está lista!
+            </p>
+            <div class="gift-reveal">
+                <span class="label">REGALO FÍSICO</span>
+                <div class="gift-number" id="physical-gift-number">16</div>
+            </div>
+            <button id="btn-claim" class="btn-primary">SORPRESA REVELADA</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="../../data.js"></script>
+    <script src="../../shared-game.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

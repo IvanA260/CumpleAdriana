@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tus 23 Regalos 🎁</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <!-- Intro Overlay -->
+    <div id="intro-overlay">
+        <div id="intro-text">
+            <h1>Felices 23, Adriana 💖</h1>
+            <p>Elige una carta, la que tu quieras para revelar tu sorpresa. Cada una contiene un desafío antes de abrir tu regalo.</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <h1>Felices 23, Adriana 💖</h1>
+            <p>Elige una carta, la que tu quieras para revelar tu sorpresa. Cada una contiene un desafío antes de abrir
+                tu regalo.</p>
+        </div>
+        <div class="progress-container">
+            <span id="progress-text">0 / 23 abiertos</span>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <button id="reset-all-btn" class="reset-all-btn">
+            <i class='bx bx-reset'></i> Reiniciar Todo
+        </button>
+    </header>
+
+    <main>
+        <div class="grid-container" id="gifts-grid">
+            <!-- Cards will be injected by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Decoración de fondo -->
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+
+    <script src="data.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

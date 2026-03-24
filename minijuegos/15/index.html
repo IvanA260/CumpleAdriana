@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gran Premio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../game.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="game-header">
+        <a href="../../dashboard.html" class="back-btn"><i class='bx bx-arrow-back'></i> Volver</a>
+        <h1 id="game-title">Gran Premio</h1>
+    </header>
+
+    <canvas id="race-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+        <div id="hud-left">
+            <div id="hud-lap" class="hud-panel">VUELTA <span id="lap-current">1</span>/<span id="lap-total">7</span></div>
+            <div id="leaderboard">
+                <div id="lb-player" class="leaderboard-item player" style="transform: translateY(0px)">
+                    <span class="lb-pos">1</span><span class="lb-name">A. SANCHEZ</span>
+                </div>
+                <div id="lb-ai1" class="leaderboard-item ai1" style="transform: translateY(40px)">
+                    <span class="lb-pos">2</span><span class="lb-name">EL PELOTUDO</span>
+                </div>
+                <div id="lb-ai2" class="leaderboard-item ai2" style="transform: translateY(80px)">
+                    <span class="lb-pos">3</span><span class="lb-name">LA OTRA</span>
+                </div>
+            </div>
+        </div>
+        <div id="hud-center">
+            <div id="race-message-box" class="hidden"><span id="race-message-text"></span></div>
+        </div>
+        <div id="hud-right">
+            <div class="hud-panel">
+                <div id="hud-tire-label">NEUMÁTICOS</div>
+                <div class="tire-container">
+                    <span id="tire-percent">100%</span>
+                    <div id="tire-bar-outer">
+                        <div id="tire-bar-inner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Engineer Radio (pauses race) -->
+    <div id="engineer-radio" class="hidden">
+        <div id="radio-backdrop"></div>
+        <div class="radio-bubble">
+            <div class="radio-header">📻 INGENIERO</div>
+            <p id="radio-text">"¡Los neumáticos están destrozados! ¡Entra a boxes esta vuelta o no acabarás la carrera!"
+            </p>
+            <div id="radio-hint"></div>
+        </div>
+    </div>
+
+    <!-- Pit Stop Overlay -->
+    <div id="pit-overlay" class="hidden">
+        <div id="pit-content">
+            <h2 id="pit-title">¡PIT STOP!</h2>
+            <div id="pit-timer"><span>Tiempo: </span><span id="pit-time-value">0.0</span>s</div>
+            <div id="ai-bar-section">
+                <span id="ai-label">RIVAL</span>
+                <div id="ai-bar-outer">
+                    <div id="ai-bar-inner"></div>
+                </div>
+            </div>
+            <div id="pit-car-area">
+                <div class="pit-tire" data-tire="0">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="tire-ring-bg" cx="50" cy="50" r="40" />
+                        <circle class="tire-ring-fill" cx="50" cy="50" r="40" />
+                    </svg>
+                    <span class="tire-label">DI</span><span class="tire-done hidden"><i
+                            class='bx bxs-check-circle'></i></span>
+                </div>
+                <div class="pit-tire" data-tire="1">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="tire-ring-bg" cx="50" cy="50" r="40" />
+                        <circle class="tire-ring-fill" cx="50" cy="50" r="40" />
+                    </svg>
+                    <span class="tire-label">DD</span><span class="tire-done hidden"><i
+                            class='bx bxs-check-circle'></i></span>
+                </div>
+                <div id="pit-car-body">
+                    <div class="pit-car-shape"></div>
+                </div>
+                <div class="pit-tire" data-tire="2">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="tire-ring-bg" cx="50" cy="50" r="40" />
+                        <circle class="tire-ring-fill" cx="50" cy="50" r="40" />
+                    </svg>
+                    <span class="tire-label">TI</span><span class="tire-done hidden"><i
+                            class='bx bxs-check-circle'></i></span>
+                </div>
+                <div class="pit-tire" data-tire="3">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="tire-ring-bg" cx="50" cy="50" r="40" />
+                        <circle class="tire-ring-fill" cx="50" cy="50" r="40" />
+                    </svg>
+                    <span class="tire-label">TD</span><span class="tire-done hidden"><i
+                            class='bx bxs-check-circle'></i></span>
+                </div>
+            </div>
+            <p id="pit-instruction">¡Toca cada neumático lo más rápido posible!</p>
+        </div>
+    </div>
+
+    <div id="mobile-controls" class="hidden">
+        <div id="controls-left">
+            <button id="btn-accel" class="ctrl-btn">▲</button>
+        </div>
+        <div id="controls-right">
+            <button id="btn-pit" class="ctrl-btn pit-ctrl-btn hidden">🔧 PIT</button>
+        </div>
+    </div>
+
+    <!-- Pit Entry Prompt (big, centered) -->
+    <div id="pit-prompt" class="hidden">
+        <div id="pit-prompt-inner">
+            <span id="pit-prompt-text"></span>
+        </div>
+    </div>
+
+    <!-- Start overlay -->
+    <div id="start-overlay">
+        <div id="start-content">
+            <div class="start-icon">🏁</div>
+            <h2>Gran Premio</h2>
+            <p>
+                Tres Fórmula 1 compiten en 7 vueltas épicas.<br>
+                Los neumáticos se desgastan...<br><br>
+                🔧 <strong>Objetivo:</strong> Entra a boxes cuando<br>
+                lo diga tu ingeniero y haz el pit stop<br>
+                más rápido que tus rivales para ganar.<br><br>
+                ⚠️ ¡Cuidado! Acelerar en curvas te penaliza.<br><br>
+                <span style="font-size:0.85rem;opacity:0.5;">PC: ↑ Acelerar · P Entrar a boxes</span><br>
+                <span style="font-size:0.85rem;opacity:0.5;">Móvil: Botón en pantalla</span>
+            </p>
+            <button id="btn-start" class="btn-primary">¡Arrancar!</button>
+        </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div class="modal fade-out" id="victory-modal">
+        <div class="modal-content glass-panel">
+            <div class="icon-win">🏆</div>
+            <h2>¡Has ganado el Gran Premio de Sainz de Baranda!</h2>
+            <div id="final-leaderboard"></div>
+            <div class="gift-reveal">
+                <p>Ve y abre el regalo con el número:</p>
+                <div class="gift-number" id="physical-gift-number">17</div>
+            </div>
+            <button id="btn-claim" class="btn-primary">¡Regalo Abierto!</button>
+        </div>
+    </div>
+
+    <!-- Defeat Modal -->
+    <div class="modal fade-out" id="game-over-modal">
+        <div class="modal-content glass-panel">
+            <div class="icon-win" style="color:#666;font-size:4rem;">😵</div>
+            <h2>¡No has terminado la carrera!</h2>
+            <p>¡Inténtalo de nuevo!</p>
+            <div style="margin-top:25px;display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
+                <button id="btn-retry" class="btn-primary">Reintentar</button>
+                <a href="../../dashboard.html" class="back-btn"
+                    style="position:relative;left:0;top:0;display:flex;align-items:center;">Volver al Menú</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="../../data.js"></script>
+    <script src="../../shared-game.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

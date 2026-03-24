@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Desafío Sorpresa</title>
+    <!-- Mismas fuentes e iconos que la base -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
+
+    <!-- CSS global de juegos y el específico de este juego -->
+    <link rel="stylesheet" href="../../game.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background dinámico (Local Video) -->
+    <video autoplay muted loop playsinline class="local-video-bg">
+        <source src="../../recursos/fondoregalonumero_01.mp4" type="video/mp4">
+        Tu navegador no soporta videos HTML5.
+    </video>
+    <div class="overlay"></div>
+    <div id="wind-effect-bg" class="wind-effect"></div>
+
+    <!-- Área de plumas a nivel global de la pantalla para evitar colisiones con transformaciones -->
+    <div id="feathers-area" class="feathers-area"></div>
+
+    <header class="game-header">
+        <a href="../../dashboard.html" class="back-btn"><i class='bx bx-arrow-back'></i> Volver</a>
+        <h1 id="game-title">Cargando...</h1>
+    </header>
+
+    <main class="game-container">
+        <!-- Game 1: Feathers (Hedwig) -->
+        <div id="game-module" class="game-module">
+            <div class="feathers-ui">
+                <h2>El Mensaje Nocturno</h2>
+                <p>La mensajera mágica se acerca. Atrapa 5 plumas blancas antes de que toquen el suelo para revelar tu
+                    regalo.</p>
+
+                <button id="btn-start-feathers" class="btn-primary" style="margin-top: 20px;">Comenzar</button>
+
+                <div class="feathers-counter hidden" id="feathers-counter-container">
+                    <span id="feathers-status">Atrapadas: 0 / 5<br><span
+                            style="font-size: 1rem; color: #ffcccc;">Perdidas: 0 / 5</span></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Victoria (COMPARTIDO) -->
+    <div class="modal fade-out" id="victory-modal">
+        <div class="modal-content glass-panel">
+            <div class="icon-win">🎉</div>
+            <h2>¡Lo lograste!</h2>
+            <p id="victory-message">Has superado el desafío.</p>
+            <div class="gift-reveal">
+                <p>Ve y abre el regalo con el número:</p>
+                <div class="gift-number" id="physical-gift-number">--</div>
+            </div>
+            <button id="btn-claim" class="btn-primary">¡Regalo Abierto!</button>
+        </div>
+    </div>
+
+    <!-- Modal de Derrota (COMPARTIDO) -->
+    <div class="modal fade-out" id="game-over-modal">
+        <div class="modal-content glass-panel">
+            <div class="icon-win" style="color: #666; font-size: 4rem;">🥀</div>
+            <h2>¡Oh no, se escaparon!</h2>
+            <p>Demasiadas plumas cayeron al suelo.</p>
+            <div style="margin-top: 25px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button id="btn-retry" class="btn-primary">Reintentar Misión</button>
+                <a href="../../dashboard.html" class="back-btn"
+                    style="position: relative; left: 0; top: 0; display: flex; align-items: center;">Volver al Menú</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="../../data.js"></script>
+    <script src="../../shared-game.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

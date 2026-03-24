@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Un Retiro Inesperado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../game.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="dynamic-bg"></div>
+    <div id="vfx-layer"></div>
+    <div class="overlay-dark"></div>
+
+    <header class="game-header">
+        <a href="../../dashboard.html" class="back-btn"><i class='bx bx-arrow-back'></i> Volver</a>
+        <h1 id="game-title">Un Retiro Inesperado</h1>
+    </header>
+
+    <div class="game-container">
+        <div class="story-board" id="story-board">
+            <div class="story-content glow-panel">
+                <i class='bx bxs-quote-alt-left quote-icon'></i>
+                <h2 id="phase-title">Introducción</h2>
+                <div class="divider"></div>
+                <p id="story-text"></p>
+                <i class='bx bxs-quote-alt-right quote-icon right'></i>
+            </div>
+            <div id="paths-container">
+                <!-- Rutas/Puertas generadas por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Start overlay -->
+    <div id="start-overlay">
+        <div id="start-content" class="glow-panel main-menu">
+            <div class="start-icon">
+                <i class='bx bx-book-heart'></i>
+            </div>
+            <h2>Un Retiro Inesperado</h2>
+            <div class="divider"></div>
+            <p>
+                Tu vida es un caos y decides escapar a un hotel en la costa invernal.<br><br>
+                Lee cada situación y elige la <strong>puerta de la derecha</strong> (figuradamente, elige bien).<br>
+                Supera 5 fases para descubrir tu sorpresa final.<br><br>
+                <em>Cuidado: no todas las opciones malas te hacen perder de inmediato... algunas te llevan por un pasillo sin retorno.</em>
+            </p>
+            <button id="btn-start" class="btn-premium">Empezar la historia</button>
+        </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div class="modal fade-out" id="victory-modal">
+        <div class="modal-content glow-panel">
+            <div class="icon-win"><i class='bx bxs-heart-circle'></i></div>
+            <h2>¡Tu historia recién comienza!</h2>
+            <div class="divider"></div>
+            <div class="gift-reveal">
+                <p>Ve corriendo y abre el regalo con el número:</p>
+                <div class="gift-number physical-glow" id="physical-gift-number">9</div>
+            </div>
+            <button id="btn-claim" class="btn-premium">¡Lo tengo!</button>
+        </div>
+    </div>
+
+    <!-- Defeat Modal -->
+    <div class="modal fade-out" id="game-over-modal">
+        <div class="modal-content glow-panel">
+            <div class="icon-win" style="color:#2c3e50;"><i class='bx bxs-door-open'></i></div>
+            <h2>La historia tomó un mal rumbo...</h2>
+            <div class="divider"></div>
+            <p id="defeat-text">¡Inténtalo de nuevo y elige mejor tu destino!</p>
+            <div style="margin-top:25px;display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
+                <button id="btn-retry" class="btn-premium">Reescribir Historia</button>
+                <a href="../../dashboard.html" class="back-btn btn-secondary">Volver al Menú</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="../../data.js"></script>
+    <script src="../../shared-game.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

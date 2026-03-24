@@ -1,0 +1,449 @@
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: rgba(15, 23, 42, 0.75);
+    --border: rgba(255, 255, 255, 0.15);
+    --accent: #ff5e62;
+    --accent-light: #ff8a8d;
+    --text: #f8fafc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    position: fixed;
+    /* Esto ancla el body en iOS/Android */
+    overscroll-behavior: none;
+    /* Evitar pull to refresh */
+    touch-action: none;
+    /* Evitar pan y zoom a nivel táctil */
+}
+
+#dynamic-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+    transition: background-image 0.5s ease;
+}
+
+/* Local HTML5 Video Background */
+.local-video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.4) 100%);
+    backdrop-filter: blur(8px);
+    z-index: -1;
+}
+
+.game-header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    height: 80px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.back-btn {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.back-btn:hover {
+    color: var(--accent-light);
+}
+
+.back-btn i {
+    font-size: 1.5rem;
+}
+
+#game-title {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.5rem;
+    background: linear-gradient(to right, #ff5e62, #ff9966);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    padding: 20px;
+}
+
+.game-module {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Tic Tac Toe */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 30px auto;
+    max-width: 300px;
+}
+
+/* --- GAME 4: FEATHERS (Hedwig) --- */
+/* Efecto de viento (partículas) */
+.wind-effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200vw;
+    height: 100vh;
+    background: transparent;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.2) 2px, transparent 2px);
+    background-size: 80px 80px, 120px 120px;
+    background-position: 0 0, 40px 40px;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    animation: none;
+    transition: opacity 1s ease;
+}
+
+.wind-effect.active {
+    opacity: 1;
+    animation: windMove 3s linear infinite;
+}
+
+@keyframes windMove {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(-100px, 100px);
+    }
+}
+
+.feathers-ui {
+    position: relative;
+    z-index: 20;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.feathers-counter {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(255, 94, 98, 0.5);
+}
+
+.feathers-area {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    /* Dejamos pasar clics a lo que no sea pluma */
+    z-index: 100;
+    /* Por encima de casi todo para atraparlas fácil */
+    overflow: hidden;
+}
+
+.feather {
+    position: absolute;
+    top: -100px;
+    width: 60px;
+    /* Un poco más grandes */
+    height: 60px;
+    pointer-events: auto;
+    /* Las plumas sí son clickeables */
+    cursor: crosshair;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
+    animation: fall linear forwards, sway ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+}
+
+.feather svg {
+    width: 100%;
+    height: 100%;
+}
+
+.feather:active {
+    transform: scale(0.8) !important;
+}
+
+.feather.caught {
+    opacity: 0;
+    transform: scale(2) rotate(180deg) translateY(-50px) !important;
+    filter: brightness(2) drop-shadow(0 0 20px #ffffff);
+}
+
+@keyframes fall {
+    to {
+        top: 110vh;
+    }
+}
+
+/* Oscilaciones mucho más drásticas para simular viento fuerte */
+@keyframes sway {
+    from {
+        transform: translateX(-150px) rotate(-45deg);
+    }
+
+    to {
+        transform: translateX(150px) rotate(45deg);
+    }
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cell:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.cell.x {
+    color: var(--accent);
+}
+
+.cell.o {
+    color: #38bdf8;
+}
+
+/* Memory */
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 30px auto;
+}
+
+.mem-card {
+    aspect-ratio: 1;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.mem-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.mem-card.flipped .mem-inner {
+    transform: rotateY(180deg);
+}
+
+.mem-front,
+.mem-back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mem-front {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.mem-back {
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    transform: rotateY(180deg);
+}
+
+/* Question */
+.question-container {
+    margin: 30px 0;
+}
+
+.question-container h3 {
+    margin-bottom: 20px;
+    font-weight: 400;
+    font-size: 1.1rem;
+}
+
+.question-container input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    outline: none;
+    font-family: inherit;
+}
+
+.question-container input:focus {
+    border-color: var(--accent);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 94, 98, 0.4);
+}
+
+.status-msg {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.error-msg {
+    color: #ef4444;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 1;
+    transition: opacity 0.5s;
+    backdrop-filter: blur(10px);
+}
+
+.modal.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border: 1px solid var(--accent);
+    padding: 50px;
+    text-align: center;
+    border-radius: 24px;
+    box-shadow: 0 0 50px rgba(255, 94, 98, 0.3);
+    max-width: 90%;
+}
+
+.icon-win {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.gift-reveal {
+    margin: 30px 0;
+}
+
+.gift-number {
+    font-size: 5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #ff5e62, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-top: 10px;
+}

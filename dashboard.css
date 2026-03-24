@@ -1,0 +1,442 @@
+:root {
+    --bg-color: #0d1117;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: #8b949e;
+    --accent: #ff5e62;
+    --accent-light: #ff8a8d;
+    --success: #10b981;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Decoraciones de fondo */
+.bg-shape {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    opacity: 0.4;
+}
+
+.shape1 {
+    top: -10%;
+    left: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+}
+
+.shape2 {
+    bottom: -10%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+}
+
+header {
+    padding: 40px 20px 20px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.header-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #ff5e62, #ff9966);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-content p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.progress-container {
+    margin-top: 30px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px 25px;
+    border-radius: 20px;
+    display: inline-block;
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(10px);
+}
+
+#progress-text {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.progress-bar-bg {
+    width: 200px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.reset-all-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-family: 'Outfit', sans-serif;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.reset-all-btn i {
+    font-size: 1.2rem;
+}
+
+.reset-all-btn:hover {
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 94, 98, 0.4);
+    transform: translateY(-2px);
+}
+
+main {
+    padding: 20px 5%;
+    max-width: 1400px;
+    margin: 0 auto 50px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+@media (min-width: 768px) {
+    .grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 25px;
+    }
+}
+
+.gift-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    aspect-ratio: 1 / 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: inherit;
+    /* Para que el background no se salga de los bordes redondeados */
+    background-size: cover;
+    background-position: center;
+    text-decoration: none;
+}
+
+.gift-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 94, 98, 0.2);
+    border-color: rgba(255, 94, 98, 0.4);
+}
+
+.gift-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+}
+
+.gift-card:hover .card-icon {
+    opacity: 1;
+    transform: scale(1.1) translateY(-5px);
+}
+
+.card-icon {
+    font-size: 3.5rem;
+    color: var(--accent);
+    opacity: 0.9;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.gift-card:hover .card-icon {
+    opacity: 1;
+    transform: scale(1.1) translateY(-5px);
+}
+
+.unlocked-number {
+    font-size: 5rem;
+    font-weight: 800;
+    color: #ffffff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 94, 98, 0.5);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gift-card.completed:hover .unlocked-number {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+}
+
+/* Estado Completo */
+.gift-card.completed::before {
+    background: transparent;
+    pointer-events: none;
+}
+
+/* Hover Overlay para Completados */
+.completed-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.gift-card.completed:hover .completed-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Replay Button */
+.replay-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 3;
+    text-decoration: none;
+}
+
+.replay-btn i {
+    font-size: 3.5rem;
+    transition: transform 0.3s ease;
+}
+
+.replay-btn:hover {
+    color: var(--accent-light);
+    text-decoration: none;
+}
+
+.replay-btn:hover i {
+    transform: rotate(180deg) scale(1.1);
+}
+
+/* Animación de entrada inicial */
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.gift-card {
+    animation: popIn 0.6s backwards;
+}
+
+/* ===== INTRO OVERLAY ===== */
+#intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease, backdrop-filter 0.8s ease;
+}
+
+#intro-overlay.fade-out {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    pointer-events: none;
+}
+
+#intro-text {
+    text-align: center;
+    padding: 30px;
+    max-width: 600px;
+    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#intro-text h1 {
+    font-size: 3rem;
+    margin-bottom: 18px;
+    background: linear-gradient(to right, #ff5e62, #ff9966);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: introFadeIn 1s ease 0.3s forwards;
+}
+
+#intro-text p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    font-weight: 300;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: introFadeIn 1s ease 0.7s forwards;
+}
+
+@keyframes introFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hide header content initially during intro */
+.header-content.intro-hidden {
+    opacity: 0;
+}
+
+/* Regalo Bloqueado */
+.gift-card.locked {
+    cursor: not-allowed;
+    filter: grayscale(0.8) brightness(0.7);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.gift-card.locked:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.gift-card.locked .card-icon {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+/* Efecto de Desbloqueado Especial (Glow + Floating) - COLOR BRONCE AMARRONADO */
+.gift-card.unlocked-glow {
+    border-color: #8c5d2e;
+    box-shadow: 0 0 15px rgba(140, 93, 46, 0.3);
+    animation: popIn 0.6s backwards, floatingGlow 3s ease-in-out infinite;
+}
+
+.gift-card.unlocked-glow .card-icon {
+    color: #8c5d2e;
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(140, 93, 46, 0.5);
+}
+
+@keyframes floatingGlow {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3), 0 0 20px rgba(140, 93, 46, 0.2);
+    }
+    50% {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 35px rgba(140, 93, 46, 0.6);
+    }
+}
+
+/* Barra de progreso bajo el candado */
+.lock-progress-container {
+    width: 70%;
+    margin-top: 15px;
+    z-index: 2;
+}
+
+.lock-progress-bg {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.lock-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #065f46, #10b981);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.lock-progress-text {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 5px;
+    text-align: center;
+    font-weight: 500;
+}

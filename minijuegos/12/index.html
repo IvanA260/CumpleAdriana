@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Control de Seguridad VIP</title>
+    <!-- Fonts and icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../game.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Desk -->
+    <div id="desk-bg"></div>
+
+    <header class="game-header">
+        <a href="../../dashboard.html" class="back-btn"><i class='bx bx-arrow-back'></i> Volver</a>
+        <h1 id="game-title">Control de Seguridad VIP</h1>
+    </header>
+
+    <div class="game-container">
+        
+        <!-- The Booth/Window where character stands -->
+        <div class="booth-container">
+            <div id="character-window">
+                <!-- Character figure/silhouette goes here -->
+                <div id="character-silhouette"></div>
+            </div>
+            <!-- Intercom speaker -->
+            <div class="intercom">
+                <i class='bx bx-speaker'></i>
+                <div class="speaker-grill"></div>
+                <div class="speaker-grill"></div>
+                <div class="speaker-grill"></div>
+            </div>
+        </div>
+
+        <!-- The Desk where inspection happens -->
+        <div class="desk-container">
+            
+            <!-- Document explicitly slides onto the center of the desk -->
+            <div class="document-card" id="current-document" style="display: none;">
+                <div class="doc-header">PASE DE SEGURIDAD VIP</div>
+                <div class="doc-body">
+                    <div class="doc-photo" id="doc-photo">👤</div>
+                    <div class="doc-details">
+                        <p><strong>NOMB:</strong> <span id="doc-name"></span></p>
+                        <p><strong>CARG:</strong> <span id="doc-role"></span></p>
+                        <p><strong>DNI:</strong> <span id="doc-exp"></span></p>
+                    </div>
+                </div>
+                <div class="doc-footer">AUTORIZADO POR: <span id="doc-authorizer" style="font-weight:900;">ADRIANA</span></div>
+                
+                <!-- Stamps applied here -->
+                <div class="stamp-mark" id="stamp-mark"></div>
+            </div>
+
+            <!-- Stamps area on the right corner -->
+            <div class="stamps-area panel">
+                <h3 class="panel-label">Sellos</h3>
+                <button class="stamp-btn stamp-green" id="btn-approve">
+                    <div class="stamp-handle"></div>
+                    <span>APROBAR</span>
+                </button>
+                <button class="stamp-btn stamp-red" id="btn-deny">
+                    <div class="stamp-handle"></div>
+                    <span>DENEGAR</span>
+                </button>
+            </div>
+
+        </div>
+        
+        <!-- Strikes / Citations -->
+        <div class="strikes-container" id="strikes-container">
+            <!-- Append small pink citations here -->
+        </div>
+    </div>
+
+    <!-- Start overlay -->
+    <div id="start-overlay">
+        <div id="start-content" class="glow-panel main-menu dark-panel">
+            <div class="start-icon" style="color: #e74c3c;">
+                <i class='bx bxs-check-shield'></i>
+            </div>
+            <h2>Control de Seguridad VIP</h2>
+            <div class="divider"></div>
+            <p>
+                Eres responsable de la seguridad de la actriz más cotizada tras una serie de incidentes con un acosador.<br><br>
+                Revisa escrupulosamente cada pase de seguridad que recibas por la ventanilla.<br>
+                Comprueba las <strong>Reglas de Acceso</strong> y utiliza los sellos de <strong>VERDE (APROBAR)</strong> o <strong>ROJO (DENEGAR)</strong>.<br><br>
+                Supera el turno completo evaluando a las 16 personas y cometiendo menos de 3 penalizaciones. ¡Cuidado con quién dejas entrar!
+            </p>
+            <button id="btn-start" class="btn-premium btn-red">Comenzar Memorización (15s)</button>
+        </div>
+    </div>
+
+    <!-- Memory overlay -->
+    <div id="memory-overlay" class="modal fade-out">
+        <div class="modal-content glow-panel dark-panel memory-panel">
+            <h2>Memoriza las Reglas</h2>
+            <div class="divider"></div>
+            <ul id="rules-list" class="memory-rules">
+                <!-- Populated via JS -->
+            </ul>
+            <div id="memory-timer" class="memory-timer">15</div>
+            <p class="memory-hint">¡El turno comenzará automáticamente cuando el tiempo llegue a cero!</p>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Victory Modal -->
+    <div class="modal fade-out" id="victory-modal">
+        <div class="modal-content glow-panel dark-panel">
+            <div class="icon-win"><i class='bx bxs-badge-check'></i></div>
+            <h2>¡Turno Asegurado!</h2>
+            <div class="divider"></div>
+            <p>Has mantenido el perímetro seguro con éxito. Tus 3 guardaespaldas están asombrados.</p>
+            <div class="gift-reveal">
+                <p>Ve corriendo y abre el regalo con el número:</p>
+                <div class="gift-number physical-glow" id="physical-gift-number">12</div>
+            </div>
+            <button id="btn-claim" class="btn-premium btn-red">¡Lo tengo!</button>
+        </div>
+    </div>
+
+    <!-- Defeat Modal -->
+    <div class="modal fade-out" id="game-over-modal">
+        <div class="modal-content glow-panel dark-panel">
+            <div class="icon-win" style="color:#e74c3c;"><i class='bx bxs-error-circle'></i></div>
+            <h2>Brecha de Seguridad Múltiple</h2>
+            <div class="divider"></div>
+            <p id="defeat-text">Has acumulado demasiadas penalizaciones. Te han relevado del puesto.</p>
+            <div style="margin-top:25px;display:flex;gap:15px;justify-content:center;flex-wrap:wrap;">
+                <button id="btn-retry" class="btn-premium btn-red">Repetir Turno</button>
+                <a href="../../dashboard.html" class="back-btn btn-secondary">Volver al Menú</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Audio Elements for immersive feel -->
+    <audio id="audio-stamp" src="https://actions.google.com/sounds/v1/doors/wood_door_open.ogg" preload="auto"></audio>
+    <audio id="audio-error" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
+    <audio id="audio-slide" src="https://actions.google.com/sounds/v1/foley/sliding_book.ogg" preload="auto"></audio>
+    <audio id="audio-bell" src="https://actions.google.com/sounds/v1/alarms/ding_dong.ogg" preload="auto"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="../../data.js"></script>
+    <script src="../../shared-game.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+:root {
+    --primary-color: #e27d60;
+    --text-color: #2c3e50;
+    --card-bg: rgba(253, 251, 247, 0.95);
+    --door-color: #34495e;
+    --door-frame: #1b2631;
+}
+
+body {
+    margin: 0; padding: 0;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    color: var(--text-color);
+}
+
+/* Background image of a gloomy, magical or winter path/beach */
+#dynamic-bg {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    z-index: -2;
+    filter: blur(4px) brightness(0.7);
+    transform: scale(1.05); /* hide blur edges */
+    transition: background-image 1.5s ease-in-out;
+}
+
+.overlay-dark {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(180deg, rgba(8, 15, 23, 0.6) 0%, rgba(20, 30, 48, 0.9) 100%);
+    z-index: -1;
+}
+
+/* ===== CINEMATIC VFX ===== */
+#vfx-layer {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: -1; overflow: hidden;
+    transition: background 1.5s ease;
+}
+
+/* Rain Effect */
+.vfx-rain { background: rgba(0, 10, 20, 0.5); } 
+.raindrop {
+    position: absolute; top: -100px; width: 1px; height: 60px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.6));
+    animation: rainFall linear infinite;
+}
+@keyframes rainFall { to { transform: translateY(120vh) translateX(-10vh); } }
+
+/* Lightning Effect */
+.vfx-lightning {
+    animation: flash 8s infinite;
+}
+@keyframes flash {
+    0%, 94%, 98%, 100% { background: rgba(0,0,0,0.6); }
+    95% { background: rgba(255,255,255,0.7); }
+    96% { background: rgba(0,0,0,0.6); }
+    97% { background: rgba(255,255,255,0.3); }
+}
+
+/* Embers / Fireplace Effect */
+.vfx-embers { background: radial-gradient(circle at center 80%, rgba(226, 125, 96, 0.15) 0%, transparent 60%); }
+.ember {
+    position: absolute; bottom: -20px; width: 4px; height: 4px;
+    border-radius: 50%; background: #e27d60;
+    box-shadow: 0 0 10px 4px rgba(226, 125, 96, 0.6);
+    filter: blur(1px);
+    animation: emberRise ease-in infinite;
+}
+@keyframes emberRise { 0% { opacity: 0; transform: translateY(0) scale(1.5); } 20% { opacity: 1; } 100% { transform: translateY(-400px) scale(0) translateX(60px); opacity: 0; } }
+
+/* Dust / Calm morning Effect */
+.dust-mote {
+    position: absolute; width: 3px; height: 3px;
+    background: rgba(255,255,255,0.5); border-radius: 50%;
+    box-shadow: 0 0 8px 2px rgba(255,255,255,0.3);
+    animation: floatDust ease-in-out infinite alternate;
+}
+@keyframes floatDust { 0% { transform: translate(0,0); opacity: 0.1; } 50% { opacity: 0.6; } 100% { transform: translate(30px, -50px); opacity: 0.1; } }
+
+/* Cold Wind */
+.wind-streak {
+    position: absolute; right: -200px; height: 2px;
+    background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.3), rgba(255,255,255,0));
+    animation: windBlow linear infinite;
+}
+@keyframes windBlow { to { transform: translateX(-150vw); } }
+
+.game-header {
+    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+    background: rgba(0,0,0,0.3) !important;
+}
+
+#game-title {
+    background: linear-gradient(to right, #fbd786, #f7797d) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+}
+
+.game-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: calc(100vh - 80px);
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+/* ===== STORY BOARD ===== */
+.story-board {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+    gap: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease-out;
+}
+
+.story-board.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.glow-panel {
+    background: linear-gradient(145deg, rgba(253, 251, 247, 0.98), rgba(245, 240, 230, 0.9)) !important;
+    border-radius: 16px;
+    padding: 35px 45px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 2px rgba(255,255,255,0.6), inset 0 0 30px rgba(226, 125, 96, 0.08);
+    text-align: center;
+    width: 100%;
+    position: relative;
+    color: var(--text-color) !important;
+    border: none !important;
+}
+
+/* Beautiful Bookmark Ribbon */
+.glow-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 40px;
+    width: 28px; height: 65px;
+    background: linear-gradient(to bottom, #e27d60, #c0392b);
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+    z-index: 10;
+}
+
+.quote-icon {
+    position: absolute;
+    font-size: 2rem;
+    color: rgba(226, 125, 96, 0.2);
+    top: 20px;
+    left: 20px;
+}
+.quote-icon.right {
+    top: auto; left: auto;
+    bottom: 20px; right: 20px;
+}
+
+#phase-title {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin: 0 0 15px 0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.divider {
+    width: 60px;
+    height: 3px;
+    background: var(--primary-color);
+    margin: 0 auto 20px auto;
+    border-radius: 2px;
+}
+
+#story-text {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    margin: 0;
+    min-height: 80px;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+}
+
+/* ===== PATHS / DOORS ===== */
+#paths-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    width: 100%;
+}
+
+.path-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 280px;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.path-option:hover {
+    transform: translateY(-8px);
+}
+
+.door-structure {
+    width: 130px;
+    height: 190px;
+    perspective: 1000px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Base wall/frame */
+.d-frame {
+    position: absolute;
+    width: 100%; height: 100%;
+    border: 10px solid var(--door-frame);
+    border-bottom: none;
+    background: #000; /* Deep darkness inside */
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 20px #000;
+    box-sizing: border-box;
+    display: flex; justify-content: center; align-items: flex-end;
+    transition: box-shadow 0.4s ease;
+}
+
+/* Magical light bleeding from inside */
+.d-light {
+    position: absolute;
+    width: 90%; height: 8px;
+    background: #fbd786;
+    box-shadow: 0 0 30px 15px rgba(251, 215, 134, 0.0);
+    opacity: 0;
+    transition: all 0.5s ease;
+    border-radius: 50%;
+    bottom: -4px;
+}
+
+/* The physical door panel */
+.d-panel {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--door-color), #212f3c);
+    border: 2px solid #17202a;
+    border-radius: 6px 6px 0 0;
+    box-sizing: border-box;
+    transform-origin: left;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset -5px 0 15px rgba(0,0,0,0.4);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+
+/* Door details (panels & knob) */
+.d-panel::before {
+    content: '';
+    width: 60%; height: 35%;
+    border: 2px solid rgba(255,255,255,0.05);
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+.d-panel::after {
+    content: '';
+    position: absolute;
+    right: 12px; top: 50%;
+    width: 14px; height: 14px;
+    background: linear-gradient(135deg, #f1c40f, #f39c12);
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+}
+
+.path-option:hover .d-panel { transform: rotateY(-35deg); }
+.path-option:hover .d-light { opacity: 0.8; box-shadow: 0 0 30px 15px rgba(251, 215, 134, 0.5); }
+.path-option:hover .d-frame { box-shadow: 0 15px 45px rgba(226, 125, 96, 0.35), inset 0 0 20px #000; }
+
+/* Selected door completely opens */
+.path-option.selected .d-panel { transform: rotateY(-110deg) !important; transition: transform 0.5s ease-in; }
+.path-option.selected .d-light { background: #fff; box-shadow: 0 0 60px 40px rgba(255,255,255,1); opacity: 1; transition: all 0.3s ease; }
+.path-option.selected .d-frame { box-shadow: 0 15px 60px rgba(255, 255, 255, 0.5), inset 0 0 20px #000; }
+
+.path-text-box {
+    background: linear-gradient(145deg, rgba(253, 251, 247, 0.95), rgba(245, 240, 230, 0.85));
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(255,255,255,0.7);
+    border: 1px solid rgba(226, 125, 96, 0.2);
+    color: var(--text-color);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    line-height: 1.4;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 1;
+}
+
+/* Elegant top highlight stripe */
+.path-text-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(to right, #fbd786, #f7797d);
+    z-index: -1;
+}
+
+.path-option:hover .path-text-box {
+    border-color: rgba(226, 125, 96, 0.8);
+    box-shadow: 0 10px 30px rgba(226, 125, 96, 0.25), inset 0 0 0 1px rgba(255,255,255,0.8);
+    transform: scale(1.03);
+}
+
+/* ===== START OVERLAY & MODALS ===== */
+#start-overlay { position:fixed; top:0;left:0; width:100vw;height:100vh; background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); display:flex; justify-content:center; align-items:center; z-index:50; }
+.main-menu { max-width: 500px; }
+.start-icon i { font-size:4.5rem; color: var(--primary-color); animation:float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+.btn-premium { 
+    background: linear-gradient(135deg, #fbd786, #f7797d);
+    color: #fff !important; 
+    font-weight: 800; 
+    border: none; 
+    padding: 16px 36px; 
+    border-radius: 30px; 
+    cursor: pointer; 
+    font-size: 1.15rem; 
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(247, 121, 125, 0.4);
+    font-family: inherit;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    margin-top: 15px;
+}
+.btn-premium:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(247, 121, 125, 0.6); }
+.btn-premium:active { transform: translateY(1px); box-shadow: 0 5px 10px rgba(247, 121, 125, 0.4); }
+
+.btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 24px; border-radius: 30px; font-weight: 700;
+    background: transparent; border: 2px solid var(--primary-color);
+    color: var(--primary-color) !important; text-decoration: none;
+    transition: all 0.3s; box-sizing: border-box;
+}
+.btn-secondary:hover { background: rgba(226, 125, 96, 0.1); }
+
+/* Modal tweaks */
+.modal-content.glow-panel { background: rgba(255,255,255,0.98) !important; }
+.icon-win i { font-size: 5rem; color: #f7797d; }
+.physical-glow { 
+    background: linear-gradient(135deg, #fbd786, #f7797d) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: 0 10px 20px rgba(247, 121, 125, 0.3);
+}
+
+/* Floating Memories */
+.memory-float {
+    position: fixed;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 1.35rem;
+    font-weight: 300;
+    font-style: italic;
+    pointer-events: none;
+    z-index: -1; 
+    max-width: 280px;
+    line-height: 1.5;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    opacity: 0;
+    transform: scale(0.9);
+    filter: blur(1.5px);
+    transition: opacity 2s ease-out, transform 2s ease-out;
+    animation: drift 15s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+    from { margin-top: 0; margin-left: 0; }
+    to { margin-top: -30px; margin-left: -15px; }
+}
+
+@media (max-width: 600px) {
+    #paths-container { flex-direction: column; align-items: center; gap: 25px; }
+    .path-option { width: 100%; max-width: 300px; flex-direction: row; text-align: left; }
+    .door-structure { width: 80px; height: 120px; flex-shrink: 0; }
+    .d-frame { border-width: 6px; }
+    .path-text-box { text-align: left; padding: 12px 16px; font-size: 0.95rem; flex: 1; }
+    .story-content { padding: 25px 20px; }
+    #phase-title { font-size: 1.5rem; }
+    .memory-float { font-size: 0.95rem; max-width: 140px; filter: blur(1px); color: rgba(255, 255, 255, 0.35); }
+}

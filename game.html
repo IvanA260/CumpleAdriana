@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío Sorpresa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <!-- Background dinámico -->
+    <div id="dynamic-bg"></div>
+    <div class="overlay"></div>
+
+    <header class="game-header">
+        <a href="dashboard.html" class="back-btn"><i class='bx bx-arrow-back'></i> Volver</a>
+        <h1 id="game-title">Cargando...</h1>
+    </header>
+
+    <main class="game-container">
+        
+        <!-- Game 1: Tic Tac Toe -->
+        <div id="game-tic-tac-toe" class="game-module hidden">
+            <h2>Tic Tac Toe</h2>
+            <p>Gánale a la máquina para abrir tu regalo.</p>
+            <div class="board" id="ttt-board">
+                <div class="cell" data-idx="0"></div>
+                <div class="cell" data-idx="1"></div>
+                <div class="cell" data-idx="2"></div>
+                <div class="cell" data-idx="3"></div>
+                <div class="cell" data-idx="4"></div>
+                <div class="cell" data-idx="5"></div>
+                <div class="cell" data-idx="6"></div>
+                <div class="cell" data-idx="7"></div>
+                <div class="cell" data-idx="8"></div>
+            </div>
+            <p id="ttt-status" class="status-msg">Tu turno (X)</p>
+        </div>
+
+        <!-- Game 2: Memory -->
+        <div id="game-memory" class="game-module hidden">
+            <h2>Encuentra las Parejas</h2>
+            <p>Empareja todas las cartas para ganar.</p>
+            <div class="memory-board" id="memory-board">
+                <!-- Cartas inyectadas por JS -->
+            </div>
+            <p id="memory-status" class="status-msg">Movimientos: 0</p>
+        </div>
+
+        <!-- Game 3: Question -->
+        <div id="game-question" class="game-module hidden">
+            <h2>Acertijo de Amor</h2>
+            <p>Demuestra cuánto me conoces o simplemente resuelve este pequeño acertijo.</p>
+            <div class="question-container">
+                <h3 id="question-text">Para continuar, escribe la palabra mágica (Pista: Te amo)</h3>
+                <input type="text" id="question-answer" placeholder="Tu respuesta...">
+                <button id="btn-submit-answer" class="btn-primary">Verificar</button>
+            </div>
+            <p id="question-status" class="status-msg error-msg hidden">Respuesta incorrecta, inténtalo de nuevo.</p>
+        </div>
+
+        <!-- Game 4: Feathers (Hedwig) -->
+        <div id="game-feathers" class="game-module hidden">
+            <div class="feathers-ui">
+                <h2>El Mensaje Nocturno</h2>
+                <p>La mensajera mágica se acerca. Atrapa 5 plumas blancas antes de que toquen el suelo para revelar tu regalo.</p>
+                
+                <button id="btn-start-feathers" class="btn-primary" style="margin-top: 20px;">Comenzar</button>
+                
+                <div class="feathers-counter hidden" id="feathers-counter-container">
+                    <span id="feathers-status">0 / 5 atrapadas</span>
+                </div>
+            </div>
+            <!-- El área ocupará toda la pantalla por detrás/delante de la UI -->
+            <div id="feathers-area" class="feathers-area"></div>
+        </div>
+
+    </main>
+
+    <!-- Modal de Victoria -->
+    <div class="modal fade-out" id="victory-modal">
+        <div class="modal-content glass-panel">
+            <div class="icon-win">🎉</div>
+            <h2>¡Lo lograste, mi amor!</h2>
+            <p id="victory-message">Has superado el desafío.</p>
+            <div class="gift-reveal">
+                <p>Ve y abre el regalo con el número:</p>
+                <div class="gift-number" id="physical-gift-number">--</div>
+            </div>
+            <button id="btn-claim" class="btn-primary">¡Regalo Abierto!</button>
+        </div>
+    </div>
+
+    <!-- Modal de Derrota (Game Over) -->
+    <div class="modal fade-out" id="game-over-modal">
+        <div class="modal-content glass-panel">
+            <div class="icon-win" style="color: #666; font-size: 4rem;">🥀</div>
+            <h2>¡Oh no, se escaparon!</h2>
+            <p>Demasiadas plumas cayeron al suelo.</p>
+            <div style="margin-top: 25px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button id="btn-retry" class="btn-primary">Reintentar Misión</button>
+                <a href="dashboard.html" class="back-btn" style="position: relative; left: 0; top: 0; display: flex; align-items: center;">Volver al Menú</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="data.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

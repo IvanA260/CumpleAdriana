@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Entrena Duro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../game.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="game-header">
+        <a href="../../dashboard.html" class="back-btn"><i class='bx bx-arrow-back'></i> Volver</a>
+        <h1 id="game-title">Entrena Duro</h1>
+    </header>
+
+    <!-- Barbell display at top -->
+    <div id="barbell-container">
+        <div id="recording-indicator" class="recording-indicator">Grabando ritmos</div>
+        <div class="barbell">
+            <div class="plates plates-left" id="plates-left"></div>
+            <div class="bar"></div>
+            <div class="plates plates-right" id="plates-right"></div>
+        </div>
+        <div id="weight-text">0 kg</div>
+        <div id="progress-bar-container">
+            <div id="progress-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- Game area -->
+    <div id="game-area">
+        <!-- Lane backgrounds -->
+        <div class="lane" data-lane="0"></div>
+        <div class="lane" data-lane="1"></div>
+        <div class="lane" data-lane="2"></div>
+        <div class="lane" data-lane="3"></div>
+
+        <!-- Hit zone -->
+        <div class="hit-zone">
+            <div class="hit-target" data-lane="0"><span class="key-letter">D</span></div>
+            <div class="hit-target" data-lane="1"><span class="key-letter">F</span></div>
+            <div class="hit-target" data-lane="2"><span class="key-letter">J</span></div>
+            <div class="hit-target" data-lane="3"><span class="key-letter">K</span></div>
+        </div>
+
+        <!-- Notes will be spawned here by JS -->
+    </div>
+
+    <!-- Streak & Score -->
+    <div id="streak-display">
+        <span id="streak-count">0</span>
+        <span id="streak-label">RACHA</span>
+    </div>
+
+    <!-- Misses Display -->
+    <div id="misses-display">
+        <div class="misses-icons" id="misses-icons"></div>
+        <span id="misses-text">0 / 15 fallos</span>
+    </div>
+
+    <!-- Start overlay -->
+    <div id="start-overlay">
+        <h2>Entrena Duro</h2>
+        <p>
+            Caen notas de colores por 4 carriles.<br>
+            Toca el botón del carril correcto cuando lleguen abajo.<br><br>
+            🎯 <strong>Objetivo:</strong> Llena la barra hasta <strong>100 kg</strong><br>
+            ❌ Si fallas 15 notas, pierdes.<br><br>
+            <span style="font-size: 0.85rem; opacity: 0.5;">En PC: usa las teclas D, F, J, K</span>
+        </p>
+        <button id="btn-start" class="btn-primary">¡A entrenar!</button>
+    </div>
+
+    <!-- Modal de Victoria (COMPARTIDO) -->
+    <div class="modal fade-out" id="victory-modal">
+        <div class="modal-content glass-panel">
+            <div class="icon-win">🎉</div>
+            <h2>¡Lo lograste!</h2>
+            <p id="victory-message">¡Has completado tu rutina!</p>
+            <div class="gift-reveal">
+                <p>Ve y abre el regalo con el número:</p>
+                <div class="gift-number" id="physical-gift-number">--</div>
+            </div>
+            <button id="btn-claim" class="btn-primary">¡Regalo Abierto!</button>
+        </div>
+    </div>
+
+    <!-- Modal de Derrota -->
+    <div class="modal fade-out" id="game-over-modal">
+        <div class="modal-content glass-panel">
+            <div class="icon-win" style="color: #666; font-size: 4rem;">😵</div>
+            <h2>¡Demasiados fallos!</h2>
+            <p>Has fallado demasiadas notas. ¡Vuelve a intentarlo!</p>
+            <div style="margin-top: 25px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button id="btn-retry" class="btn-primary">Reintentar</button>
+                <a href="../../dashboard.html" class="back-btn"
+                    style="position: relative; left: 0; top: 0; display: flex; align-items: center;">Volver al Menú</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="../../data.js"></script>
+    <script src="../../shared-game.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

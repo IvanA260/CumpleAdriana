@@ -1,0 +1,628 @@
+/* Custom properties for a gritty/bureaucratic security desk vibe */
+:root {
+    --primary-color: #2c3e50;
+    --text-color: #f1f2f6;
+    --desk-color: #3e2723;
+    --paper-color: #FDF1D6;
+    --stamp-green: #2ecc71;
+    --stamp-red: #e74c3c;
+    --document-text: #2c3e50;
+}
+
+body {
+    margin: 0; padding: 0;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    background: #000;
+    overflow: hidden;
+}
+
+/* Desk Background */
+#desk-bg {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: 
+        linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.9)), 
+        url('../../recursos/controlseguridad.png') center/cover;
+    z-index: -2;
+    filter: contrast(1.1);
+}
+
+.game-header {
+    background: rgba(0,0,0,0.8) !important;
+    border-bottom: 2px solid #333 !important;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+#game-title {
+    color: #eccc68 !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 60px);
+    width: 100%;
+}
+
+/* 1. BOOTH (TOP HALF) */
+.booth-container {
+    flex: 0 0 42%;
+    margin-top: 100px;
+    background: transparent;
+    border-bottom: none;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+    box-shadow: none;
+    z-index: 5;
+}
+
+#character-window {
+    width: 480px;
+    max-width: 90vw;
+    height: 85%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 100%), rgba(20, 30, 40, 0.5);
+    backdrop-filter: blur(12px);
+    border: 14px solid #3d4653;
+    border-bottom: none;
+    border-radius: 35px 35px 0 0;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    box-shadow: inset 0 0 60px rgba(0,0,0,0.9), 0 -8px 25px rgba(0,0,0,0.6);
+}
+
+/* Glass Reflection */
+#character-window::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(to bottom right, rgba(255,255,255,0) 45%, rgba(255,255,255,0.1) 48%, rgba(255,255,255,0) 51%);
+    pointer-events: none;
+    z-index: 10;
+}
+
+#character-silhouette {
+    width: 230px;
+    max-width: 60%;
+    height: 95%;
+    border-radius: 120px 120px 0 0;
+    background: #111;
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 6.5rem;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.9);
+    position: relative;
+    z-index: 1;
+}
+
+#character-silhouette.visible {
+    transform: translateY(10%);
+}
+
+#character-silhouette.silhouette-only {
+    filter: brightness(0.2);
+}
+
+.intercom {
+    position: absolute;
+    right: 8%; /* Un pelín a la izquierda desde el 5% */
+    bottom: 25px;
+    width: 70px;
+    height: 130px;
+    background: linear-gradient(145deg, #2d3436, #1e272e);
+    border-radius: 35px;
+    border: 4px solid #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    box-shadow: 8px 8px 25px rgba(0,0,0,0.8), inset 2px 2px 5px rgba(255,255,255,0.1);
+}
+
+.intercom i {
+    font-size: 1.8rem;
+    color: #b2bec3;
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px rgba(178, 190, 195, 0.3);
+}
+
+.speaker-grill {
+    width: 40px;
+    height: 8px;
+    background: #000;
+    margin: 5px 0;
+    border-radius: 4px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.9), 0 1px 1px rgba(255,255,255,0.1);
+}
+
+/* 2. DESK (BOTTOM HALF) */
+.desk-container {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    overflow: hidden; /* Objects on desk shouldn't cause scrollbar if they go slightly off screen */
+}
+
+.panel {
+    background: rgba(26, 30, 36, 0.85);
+    border: 2px solid #3d4653;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,0,0,0.5);
+    color: #dfe6e9;
+    padding: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.rulebook {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 250px;
+    max-height: calc(100% - 40px); /* Previene que salga por abajo */
+    overflow-y: auto; /* Scroll interno si la pantalla es enana */
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    padding: 15px;
+}
+/* Scrollbar super fina para legibilidad */
+.rulebook::-webkit-scrollbar { width: 4px; }
+.rulebook::-webkit-scrollbar-thumb { background: #f39c12; border-radius: 4px; }
+
+.rulebook h3 {
+    margin: 0 0 10px 0;
+    font-family: 'Share Tech Mono', monospace;
+    color: #f39c12;
+    text-transform: uppercase;
+    font-size: 1rem;
+}
+
+.divider {
+    height: 2px;
+    background: #f39c12;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+#rules-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.3;
+}
+
+#rules-list li {
+    margin-bottom: 8px;
+    padding-left: 15px;
+    position: relative;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+    padding-bottom: 6px;
+}
+
+#rules-list li::before {
+    content: '▪';
+    position: absolute;
+    left: 0;
+    color: #f39c12;
+}
+
+#rules-list li.highlight {
+    color: #f1c40f;
+    font-weight: bold;
+}
+
+/* Remove inspection-zone entirely since we use absolute coordinates */
+
+.document-card {
+    width: 350px;
+    max-width: 90vw;
+    min-height: 220px;
+    height: auto;
+    background: var(--paper-color);
+    border-radius: 12px;
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.6), inset 0 0 50px rgba(0,0,0,0.05);
+    color: var(--document-text);
+    padding: 15px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 54%; /* Subido un pelín a petición del usuario */
+    left: 50%;
+    z-index: 20; /* Slides visually ON TOP of the rulebook and stamps */
+    transform: translate(-50%, 300px) rotate(calc(-3deg + var(--random-rot, 0deg)));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: grab;
+    border: 1px solid #dcdde1;
+}
+
+.document-card:active {
+    cursor: grabbing;
+}
+
+.document-card.on-desk {
+    transform: translate(-50%, -50%) rotate(calc(-2deg + var(--random-rot, 0deg)));
+}
+
+.doc-header {
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--document-text);
+    padding-bottom: 5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.doc-body {
+    display: flex;
+    gap: 15px;
+    flex: 1;
+    align-items: center;
+}
+
+.doc-photo {
+    width: 80px;
+    height: 100px;
+    background: #dcdde1;
+    border: 3px solid var(--document-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Hologram effect */
+.doc-photo::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.6), transparent);
+    transform: skewX(-20deg);
+    animation: holo 3s infinite;
+}
+@keyframes holo {
+    to { left: 200%; }
+}
+
+.doc-details {
+    flex: 1;
+    min-width: 0; /* Previene que rompa el contenedor en textos largos */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.doc-details p {
+    margin: 4px 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    white-space: normal; /* Permite multi-línea si el rol es muy largo */
+    word-wrap: break-word;
+}
+
+.doc-details span {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+}
+
+.doc-footer {
+    text-align: center;
+    font-size: 0.7rem;
+    margin-top: 10px;
+    color: #7f8c8d;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* Stamps area */
+.stamps-area {
+    position: absolute;
+    top: 40%; /* Entre la ventanilla y el pase */
+    left: 80%; /* Movido a la derecha del pase */
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 10;
+}
+
+.panel-label {
+    margin: 0 0 5px 0;
+    font-size: 0.9rem;
+    color: #95a5a6;
+    text-transform: uppercase;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.stamp-btn {
+    width: 140px;
+    height: 65px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s;
+    box-shadow: 0 8px 0 #1a1a1a, 0 15px 20px rgba(0,0,0,0.5);
+}
+
+.stamp-btn:active {
+    transform: translateY(8px);
+    box-shadow: 0 0px 0 #1a1a1a, 0 5px 10px rgba(0,0,0,0.5);
+}
+
+.stamp-green {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+.stamp-red {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+}
+
+.stamp-handle {
+    width: 60px;
+    height: 25px;
+    background: #111;
+    border-radius: 30px;
+    position: absolute;
+    top: -15px;
+    box-shadow: inset 0 2px 5px rgba(255,255,255,0.2);
+}
+
+/* The physical stamp mark that appears on document */
+.stamp-mark {
+    position: absolute;
+    top: 50px;
+    left: 80px;
+    width: 220px;
+    height: 70px;
+    border: 6px solid red;
+    border-radius: 10px;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 5px;
+    transform: rotate(-15deg) scale(2);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.stamp-mark.show-red {
+    display: flex;
+    color: var(--stamp-red);
+    border-color: var(--stamp-red);
+    animation: stampHit 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.stamp-mark.show-green {
+    display: flex;
+    color: var(--stamp-green);
+    border-color: var(--stamp-green);
+    animation: stampHit 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes stampHit {
+    0% { transform: rotate(-15deg) scale(2); opacity: 0; }
+    50% { transform: rotate(-15deg) scale(0.9); opacity: 1; }
+    100% { transform: rotate(-15deg) scale(1.1); opacity: 0.85; }
+}
+
+/* Citations (Strikes) */
+.strikes-container {
+    position: fixed;
+    top: 80px; /* Separado del marco superior/cabecera */
+    left: 20px;
+    display: flex;
+    flex-direction: column; /* Stack downwards */
+    gap: 10px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.citation-slip {
+    width: 260px;
+    background: #f8c291;
+    color: #c0392b;
+    padding: 15px;
+    border-radius: 4px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.95rem;
+    box-shadow: 2px 5px 15px rgba(0,0,0,0.4);
+    border-left: 10px solid #e55039;
+    transform: translateX(-350px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background-image: repeating-linear-gradient(transparent, transparent 19px, rgba(0,0,0,0.05) 20px);
+}
+
+.citation-slip.visible {
+    transform: translateX(0);
+}
+
+.citation-header {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+/* START OVERLAY & MODALS */
+#start-overlay { position:fixed; top:0;left:0; width:100vw;height:100vh; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); display:flex; justify-content:center; align-items:center; z-index:50; }
+.main-menu { max-width: 500px; text-align: center; padding: 40px; border-radius: 12px; }
+.start-icon i { font-size:4.5rem; animation:float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+.glow-panel {
+    background: linear-gradient(145deg, #1e272e, #2f3542);
+    border: 2px solid #576574;
+    color: #f1f2f6;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255,255,255,0.1);
+}
+
+.btn-premium { 
+    font-weight: 800; 
+    border: none; 
+    padding: 16px 36px; 
+    border-radius: 30px; 
+    cursor: pointer; 
+    font-size: 1.15rem; 
+    transition: all 0.3s ease;
+    font-family: inherit;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    margin-top: 15px;
+}
+.btn-premium:hover { transform: translateY(-3px); }
+.btn-premium:active { transform: translateY(1px); }
+
+.btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 24px; border-radius: 30px; font-weight: 700;
+    background: transparent; border: 2px solid #576574;
+    color: #f1f2f6 !important; text-decoration: none;
+    transition: all 0.3s; box-sizing: border-box;
+    margin-top: 15px;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+/* Modals */
+.modal { position:fixed; top:0;left:0; width:100vw;height:100vh; background:rgba(0,0,0,0.85); backdrop-filter:blur(5px); display:flex; justify-content:center; align-items:center; z-index:100; transition: opacity 0.4s ease; }
+.fade-out { opacity: 0; pointer-events: none; }
+.modal-content { max-width: 450px; text-align: center; padding: 40px; border-radius: 12px; }
+.icon-win i { font-size: 5rem; }
+.physical-glow { 
+    font-size: 4rem; font-weight: 900;
+    background: linear-gradient(135deg, #fbd786, #f7797d) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: 0 10px 20px rgba(247, 121, 125, 0.3);
+}
+
+.dark-panel {
+    background: linear-gradient(145deg, #1e272e, #2f3542) !important;
+    border: 2px solid #3d4653 !important;
+    color: #f1f2f6 !important;
+}
+
+.memory-panel { max-width: 550px; width: 95%; margin: 0 auto; box-sizing: border-box; }
+.memory-rules { text-align: left; list-style: none; padding:0; margin: 20px 0; font-size: 1.05rem; line-height: 1.6; }
+.memory-timer { font-size: 4.5rem; font-weight: 800; color: #e74c3c; margin-top: 15px; text-shadow: 0 0 20px rgba(231, 76, 60, 0.5); }
+.memory-hint { color: #95a5a6; font-size:0.9rem; margin-top:10px; }
+
+.btn-red {
+    background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+    color: white !important;
+    box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4) !important;
+}
+.btn-red:hover { box-shadow: 0 10px 25px rgba(231, 76, 60, 0.6) !important; }
+
+/* Responsive tweaks */
+@media (max-width: 950px) {
+    .stamps-area {
+        left: 85%;
+        transform: translate(-50%, -50%) scale(0.75); /* Escala todo proporcionalmente */
+    }
+    
+    .stamp-btn { width: 110px; height: 55px; font-size: 1rem; }
+    .stamp-handle { width: 50px; height: 18px; top: -12px; }
+    
+    .strikes-container {
+        transform: scale(0.85);
+        transform-origin: top left;
+    }
+}
+
+@media (max-width: 600px) {
+    .booth-container {
+        flex: 0 0 32%;
+        margin-top: 40px; /* Más pegado arriba para ahorrar espacio en la mesa */
+    }
+    #character-window { height: 95%; border-width: 6px; border-radius: 20px 20px 0 0; }
+    
+    .memory-rules { font-size: 0.8rem; line-height: 1.3; margin: 5px 0; }
+    .memory-timer { font-size: 2.5rem; margin-top: 5px; }
+    .memory-hint { font-size: 0.70rem; margin-top: 5px; }
+    .modal-content { padding: 15px 10px; }
+
+    .document-card { 
+        width: 90%; 
+        min-height: 140px; 
+        padding: 10px;
+        top: 42%; 
+    }
+    .doc-photo { width: 45px; height: 60px; font-size: 1.8rem; border-width: 2px; }
+    .doc-details p { font-size: 0.75rem; margin: 1px 0; line-height: 1.1; }
+    .doc-header { font-size: 0.85rem; margin-bottom: 4px; padding-bottom: 2px; }
+    .doc-footer { font-size: 0.6rem; margin-top: 5px; }
+    
+    /* Premium Stamp Dock for Mobile (Floating Island) */
+    .stamps-area { 
+        position: fixed; /* Rompe el límite del contenedor y se pega a la pantalla */
+        top: auto; 
+        bottom: 15px; /* Vuelto a colocar debajo del pase, a 15px del borde */
+        left: 2.5vw; 
+        transform: none;
+        flex-direction: row; 
+        width: 95vw;
+        border-radius: 15px;
+        padding: 12px 10px;
+        box-sizing: border-box;
+        justify-content: center;
+        gap: 15px; /* Separación garantizada */
+        background: rgba(15, 20, 25, 0.85); 
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,0.08);
+        z-index: 50; 
+    }
+    
+    .stamp-btn { 
+        flex: 1; /* Se reescala forzosamente para caber en el contenedor */
+        max-width: 160px;
+        min-width: 0;
+        padding: 0;
+        margin: 0;
+        height: 50px; 
+        font-size: env(safe-area-inset-bottom, 3.5vw); /* Responsive font based on width */
+        font-size: clamp(0.7rem, 4vw, 0.95rem); /* Ensures text doesn't flow out */
+        box-shadow: 0 4px 0 #1a1a1a, 0 8px 15px rgba(0,0,0,0.5); 
+    }
+    .stamps-area .panel-label { display: none; } /* Ocultar el texto "SELLOS" en la isla móvil */
+    .stamp-btn:active { box-shadow: 0 0px 0 #1a1a1a, 0 3px 5px rgba(0,0,0,0.5); }
+    /* Ocultar el asa física del sello en móviles para que queden como botones puros */
+    .stamp-handle { display: none; }
+    
+    .intercom { position: fixed; right: -5px; transform: scale(0.5); transform-origin: top right; top: 10px; z-index: 5; }
+    .strikes-container { top: 40px; left: 10px; transform: scale(0.65); transform-origin: top left; }
+}
+
+@media (max-height: 700px) {
+    /* Pantallas súper achatadas por altura */
+    .booth-container { margin-top: 25px; flex: 0 0 35%; }
+    .document-card { top: 45%; transform: translate(-50%, 300px) rotate(calc(-3deg + var(--random-rot, 0deg))) scale(0.85); }
+    .document-card.on-desk { transform: translate(-50%, -50%) rotate(calc(-2deg + var(--random-rot, 0deg))) scale(0.85); }
+    .stamps-area { bottom: 5px; }
+}
